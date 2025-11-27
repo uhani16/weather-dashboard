@@ -1,0 +1,12 @@
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Forecast card hover */
+#forecast > div {
+    transition: 0.2s ease;
+}
+
+#forecast > div:hover {
+    transform: translateY(-5px);
+}

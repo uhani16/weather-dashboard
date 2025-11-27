@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-blue-100">
+
+    <!-- HEADER -->
+    <h1 class="text-center text-3xl font-bold bg-blue-600 text-white py-4">
+        Weather Dashboard
+    </h1>
+
+    <!-- MAIN -->
+    <div class="max-w-6xl mx-auto mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- LEFT SECTION (Search) -->
+        <div class="bg-white p-6 rounded shadow">
+            <label class="font-semibold text-lg">Enter a City Name</label>
+
+            <input id="cityInput"
+                class="w-full p-2 border rounded mt-2"
+                placeholder="Eg: New York, London, Tokyo">
+
+            <button id="searchBtn"
+                class="w-full bg-blue-600 text-white py-2 rounded mt-4 hover:bg-blue-700">
+                Search
+            </button>
+
+            <p class="text-center mt-2 font-semibold text-gray-600">OR</p>
+
+            <button id="locBtn"
+                class="w-full bg-gray-700 text-white py-2 rounded mt-2 hover:bg-gray-800">
+                Use Current Location
+            </button>
+
+            <select id="recentDropdown"
+                class="w-full p-2 border rounded mt-4 hidden"></select>
+        </div>
+
+        <!-- RIGHT SECTION (Today's Weather) -->
+        <div class="md:col-span-2">
+            <div id="todayBox"
+                class="bg-blue-500 text-white p-6 rounded shadow flex justify-between items-start">
+
+                <div>
+                    <h2 id="cityName" class="text-xl font-bold">City (Date)</h2>
+                    <p id="temp" class="mt-2">Temperature: --°C</p>
+                    <p id="wind">Wind: --</p>
+                    <p id="humidity">Humidity: --</p>
+                </div>
+
+                <div class="text-center">
+                    <img id="weatherIcon" class="w-20" src="" alt="">
+                    <p id="description" class="mt-2 capitalize">--</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORECAST -->
+    <div class="max-w-6xl mx-auto mt-10">
+        <h2 class="text-xl font-bold mb-4">5-Day Forecast</h2>
+
+        <div id="forecast" class="grid grid-cols-1 md:grid-cols-5 gap-4"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
